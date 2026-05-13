@@ -1,6 +1,5 @@
 ================================================================================
           Student & Tutor Learning Management System (LMS)
-          Developed by Mindlink Research Academy
 ================================================================================
 
   Project Title   : Student & Tutor Learning Management System (LMS)
@@ -36,11 +35,10 @@
   Step 1  — Download and install XAMPP from https://www.apachefriends.org
              Make sure Apache and MySQL services are running.
 
-  Step 2  — Extract the project zip file (Learning_management.zip).
+  Step 2  — Clone or download this repository.
 
-  Step 3  — Copy the extracted folder "Learning_management" into your
-             XAMPP htdocs directory:
-               Windows : C:\xampp\htdocs\
+  Step 3  — Copy the project folder into your XAMPP htdocs directory:
+               Windows  : C:\xampp\htdocs\
                Mac/Linux: /Applications/XAMPP/htdocs/
 
   Step 4  — Open phpMyAdmin in your browser:
@@ -54,35 +52,15 @@
                In phpMyAdmin: Select "dblms" → click "Import" → choose the file
                → click "Go".
 
-  Step 7  — Configure your database connection:
-               File: application/config/database.php
-               Update the following fields if needed:
-                 hostname : localhost
-                 username : root
-                 password : (leave blank for default XAMPP)
-                 database : dblms
+  Step 7  — Copy .env.example to .env and fill in your own values:
+               cp .env.example .env
+             Update database credentials and API keys in the .env file.
 
   Step 8  — Open the project in your browser:
                http://localhost/Learning_management
 
---------------------------------------------------------------------------------
-  LOGIN DETAILS
---------------------------------------------------------------------------------
-
-  Admin Login
-  ───────────
-  URL      : http://localhost/Learning_management/admin
-  Email    : admin@example.com
-  Password : admin
-
-  Student Login (Demo)
-  ────────────────────
-  URL      : http://localhost/Learning_management/login
-  Email    : student@example.com
-  Password : 12345678
-
-  Note: It is strongly recommended to change all default passwords
-        immediately after first login.
+  Note: Default login credentials are set during database import.
+        Please change all passwords immediately after first login.
 
 --------------------------------------------------------------------------------
   KEY FEATURES
@@ -152,8 +130,9 @@
   │   ├── courses/         — Course thumbnails
   │   └── user_image/      — Student and instructor profile photos
   ├── system/              — CodeIgniter core (do not modify)
+  ├── .env.example         — Environment variable template (copy to .env)
   ├── index.php            — Application entry point
-  └── readme.txt           — This file
+  └── README.md            — This file
 
 --------------------------------------------------------------------------------
   PROJECT TIMELINE
@@ -201,11 +180,9 @@
   CREDITS
 --------------------------------------------------------------------------------
 
-  Developed by  : Mindlink Research Academy
-  Website       : www.mindlinkresearch.com
-  Email         : info@mindlinkresearch.com
+  Developed by  : Vrushtiben
+  Email         : vrushti236@gmail.com
 
-  This project is developed as a client-ready, production-grade application.
-  All rights reserved © 2025 Mindlink Research Academy.
+  All rights reserved © 2025 Vrushtiben.
 
 ================================================================================
