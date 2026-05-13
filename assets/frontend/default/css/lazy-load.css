@@ -1,0 +1,78 @@
+/*
+ * lazy-load.css
+ * File to add to: assets/frontend/default/css/lazy-load.css
+ * Then add this line to includes_top.php:
+ *   <link rel="stylesheet" href="<?php echo base_url('assets/frontend/default/css/lazy-load.css'); ?>">
+ *
+ * FEATURE 2: CSS support for lazy loading images
+ * Provides smooth fade-in transition and prevents layout shift.
+ */
+
+/* ── Image placeholder state ─────────────────────────────────────────────── */
+img.lms-lazy {
+    /* Placeholder background while real image loads */
+    background-color: #e8eaf0;
+    /* Prevent layout shift — use the same aspect ratio as the image */
+    min-height: 10px;
+    /* No transition on placeholder */
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* ── Image loaded state (class added by JS after src swap) ──────────────── */
+img.lms-loaded {
+    opacity: 1;
+    background-color: transparent;
+    /* Smooth fade-in when the real image replaces the SVG placeholder */
+    animation: lms-fadein 0.35s ease-in-out;
+}
+
+@keyframes lms-fadein {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ── Prevent CLS on course image containers ──────────────────────────────── */
+.course-image {
+    /* Reserve space matching the thumbnail aspect ratio (3:2) before image loads */
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background-color: #e8eaf0;
+}
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ── Instructor avatar placeholder ──────────────────────────────────────── */
+.instructor-image img {
+    background-color: #e8eaf0;
+    border-radius: 50%;
+}
+
+/* ── Banner background section (deferred bg image) ───────────────────────── */
+.home-banner-area {
+    /* Default background colour shown before the lazy bg image loads */
+    background-color: #1a1f36;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    transition: background-image 0.3s ease;
+}
+
+/* ── Prevent sidebar sticky card image from causing CLS ─────────────────── */
+.course-sidebar-image {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: #e8eaf0;
+}
+
+.course-sidebar-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}

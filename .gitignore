@@ -1,0 +1,21 @@
+# =============================================================
+# .gitignore — place in project ROOT
+# =============================================================
+
+# NEVER commit the real .env
+.env
+
+# CodeIgniter cache & logs
+application/cache/*
+application/logs/*
+!application/cache/index.html
+!application/logs/index.html
+
+# OS files
+.DS_Store
+Thumbs.db
+
+*.lnk
+ci_sessions/*
+!ci_sessions/index.html
+*.zip

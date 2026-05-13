@@ -1,0 +1,165 @@
+/* ============================================================
+   ADMIN TOPBAR — application/views/backend/header.php
+   assets/backend/css/admin-topbar.css
+   ============================================================ */
+
+/* ── Remove green inline style, apply dark navy ── */
+.navbar-custom.topnav-navbar,
+.topnav-navbar.topnav-navbar-dark,
+div.navbar-custom.topnav-navbar {
+  background: var(--ab-navy-800) !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25) !important;
+  height: var(--ab-topbar-h) !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+}
+
+/* ── Logo ── */
+.topnav-navbar .topnav-logo {
+  min-width: unset !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin-right: 24px !important;
+}
+.topnav-navbar .topnav-logo img {
+  height: 36px !important;
+}
+
+/* ── System name / visit site area ── */
+.app-search {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+.app-search h4 {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: rgba(255,255,255,0.9) !important;
+  margin: 0 !important;
+  float: none !important;
+  white-space: nowrap;
+}
+.app-search .btn-outline-light {
+  border-color: rgba(255,255,255,0.2) !important;
+  color: rgba(255,255,255,0.75) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-radius: var(--ab-radius-md) !important;
+  padding: 5px 16px !important;
+  transition: var(--ab-transition) !important;
+  background: transparent !important;
+}
+.app-search .btn-outline-light:hover {
+  background: rgba(255,255,255,0.1) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,0.35) !important;
+}
+
+/* ── Right side user menu ── */
+.topbar-right-menu {
+  display: flex !important;
+  align-items: center !important;
+  margin-left: auto !important;
+}
+
+/* ── Remove green from user dropdown trigger ── */
+.topbar-right-menu .nav-user,
+a.nav-link.dropdown-toggle.nav-user {
+  background: rgba(255,255,255,0.07) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: var(--ab-radius-md) !important;
+  padding: 6px 14px 6px 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  transition: var(--ab-transition) !important;
+  color: #fff !important;
+}
+.topbar-right-menu .nav-user:hover,
+a.nav-link.dropdown-toggle.nav-user:hover {
+  background: rgba(255,255,255,0.12) !important;
+  border-color: rgba(255,255,255,0.2) !important;
+}
+
+.account-user-avatar img {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 2px solid rgba(255,255,255,0.25) !important;
+}
+.account-user-name {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  display: block !important;
+  line-height: 1.3 !important;
+}
+.account-position {
+  font-size: 11px !important;
+  color: rgba(255,255,255,0.5) !important;
+  display: block !important;
+  text-transform: capitalize !important;
+  line-height: 1.2 !important;
+}
+
+/* ── Hamburger toggle ── */
+.button-menu-mobile .lines span {
+  background: rgba(255,255,255,0.75) !important;
+}
+.button-menu-mobile:hover .lines span {
+  background: #fff !important;
+}
+
+/* ── User dropdown menu ── */
+.topbar-dropdown-menu.profile-dropdown {
+  background: var(--ab-navy-750) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: var(--ab-radius-lg) !important;
+  box-shadow: var(--ab-shadow-lg) !important;
+  min-width: 190px !important;
+  padding: 8px !important;
+  margin-top: 10px !important;
+}
+.topbar-dropdown-menu .noti-title {
+  padding: 8px 14px !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  margin-bottom: 6px !important;
+}
+.topbar-dropdown-menu .noti-title h6 {
+  font-size: 12px !important;
+  color: rgba(255,255,255,0.4) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.6px !important;
+  margin: 0 !important;
+}
+.topbar-dropdown-menu .dropdown-item.notify-item {
+  color: rgba(255,255,255,0.75) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 9px 14px !important;
+  border-radius: var(--ab-radius-sm) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: var(--ab-transition) !important;
+}
+.topbar-dropdown-menu .dropdown-item.notify-item:hover {
+  background: rgba(255,255,255,0.08) !important;
+  color: #fff !important;
+}
+.topbar-dropdown-menu .dropdown-item.notify-item i {
+  font-size: 16px !important;
+  color: var(--ab-primary) !important;
+  margin: 0 !important;
+}

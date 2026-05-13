@@ -1,0 +1,74 @@
+/* ============================================================
+   ADMIN THEME VARIABLES
+   assets/backend/css/admin-theme-vars.css
+   Load FIRST after main.css in backend/includes_top.php
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* ── Brand ── */
+  --ab-primary:       #e040a0;
+  --ab-secondary:     #7c3aed;
+  --ab-gradient:      linear-gradient(135deg, #e040a0 0%, #7c3aed 100%);
+
+  /* ── Dark navy scale ── */
+  --ab-navy-950:      #04080f;
+  --ab-navy-900:      #060d1b;
+  --ab-navy-800:      #0b1830;
+  --ab-navy-750:      #0d1e3a;
+  --ab-navy-700:      #0f2040;
+  --ab-navy-600:      #142850;
+  --ab-navy-500:      #1a3260;
+
+  /* ── Neutral ── */
+  --ab-gray-50:       #f8fafc;
+  --ab-gray-100:      #f1f5f9;
+  --ab-gray-200:      #e2e8f0;
+  --ab-gray-300:      #cbd5e1;
+  --ab-gray-400:      #94a3b8;
+  --ab-gray-500:      #64748b;
+  --ab-gray-600:      #475569;
+  --ab-gray-700:      #334155;
+  --ab-gray-800:      #1e293b;
+  --ab-gray-900:      #0f172a;
+
+  /* ── Semantic ── */
+  --ab-success:       #10b981;
+  --ab-warning:       #f59e0b;
+  --ab-danger:        #ef4444;
+  --ab-info:          #3b82f6;
+
+  /* ── Layout ── */
+  --ab-sidebar-w:     240px;
+  --ab-topbar-h:      66px;
+  --ab-radius-sm:     6px;
+  --ab-radius-md:     10px;
+  --ab-radius-lg:     14px;
+  --ab-radius-xl:     20px;
+  --ab-radius-pill:   50px;
+
+  /* ── Shadows ── */
+  --ab-shadow-sm:     0 1px 4px rgba(0,0,0,.10);
+  --ab-shadow-md:     0 4px 16px rgba(0,0,0,.14);
+  --ab-shadow-lg:     0 8px 32px rgba(0,0,0,.20);
+  --ab-shadow-card:   0 2px 10px rgba(11,24,48,.12);
+
+  /* ── Transition ── */
+  --ab-transition:    all 0.22s ease;
+}
+
+/* ── Global font override for admin ── */
+body,
+.wrapper,
+.content-page,
+.card,
+.navbar-custom,
+.left-side-menu {
+  font-family: 'Plus Jakarta Sans', 'Open Sans', sans-serif !important;
+}
+
+/* ── Body / wrapper base ── */
+body {
+  background-color: var(--ab-gray-100) !important;
+}

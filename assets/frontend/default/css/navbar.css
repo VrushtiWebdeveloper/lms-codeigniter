@@ -1,0 +1,312 @@
+/* ============================================================
+   NAVBAR — logged_out_header.php & logged_in_header.php
+   File: assets/frontend/default/css/navbar.css
+   ============================================================ */
+
+/* ── Shell ── */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.menu-area {
+  background: var(--navy-800) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 4px 24px rgba(0,0,0,.28);
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  width: 100% !important;
+}
+
+.menu-area .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.menu-area .col {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.menu-area .container-xl {
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+.navbar,
+.navbar.bg-light,
+.navbar-light {
+  background: transparent !important;
+  padding: 0 !important;
+  height: 66px;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px;
+  font-family: var(--font-main) !important;
+}
+
+/* ── Logo ── */
+.navbar-brand {
+  padding: 0 !important;
+  margin-right: 0 !important;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.navbar-brand img { height: 34px !important; }
+
+/* ── Nav links (Courses dropdown) ── */
+.navbar-collapse { flex-shrink: 0 !important; }
+
+.navbar-light .navbar-nav .nav-link {
+  color: rgba(255,255,255,0.65) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  padding: 6px 12px !important;
+  border-radius: var(--radius-sm) !important;
+  transition: var(--transition);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:focus {
+  color: #fff !important;
+  background: rgba(255,255,255,0.07) !important;
+}
+
+/* Dropdown menu */
+.navbar-light .navbar-nav .dropdown-menu {
+  background: var(--navy-700) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 8px !important;
+  margin-top: 8px !important;
+}
+.navbar-light .navbar-nav .dropdown-menu .dropdown-item {
+  color: rgba(255,255,255,0.75) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  transition: var(--transition);
+}
+.navbar-light .navbar-nav .dropdown-menu .dropdown-item:hover {
+  background: rgba(255,255,255,0.08) !important;
+  color: #fff !important;
+}
+
+/* ── Search box ── */
+.inline-form { flex: 1 !important; min-width: 0 !important; }
+
+.search-box,
+.mobile-search { width: 100% !important; }
+
+.search-box .input-group,
+.mobile-search.input-group {
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: var(--radius-pill) !important;
+  height: 42px !important;
+  overflow: hidden !important;
+  transition: var(--transition);
+}
+.search-box .input-group:focus-within,
+.mobile-search.input-group:focus-within {
+  background: rgba(255,255,255,0.09) !important;
+  border-color: rgba(224,64,160,0.5) !important;
+  box-shadow: 0 0 0 3px rgba(224,64,160,0.12) !important;
+}
+
+.search-box .form-control,
+.mobile-search .form-control {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-family: var(--font-main) !important;
+  padding: 0 16px !important;
+  height: 42px !important;
+  box-shadow: none !important;
+}
+.search-box .form-control::placeholder,
+.mobile-search .form-control::placeholder {
+  color: rgba(255,255,255,0.3) !important;
+}
+.search-box .input-group-append,
+.mobile-search .input-group-append {
+  display: flex !important;
+  align-items: center !important;
+}
+.search-box .btn,
+.mobile-search .btn {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: rgba(255,255,255,0.4) !important;
+  padding: 0 16px !important;
+  height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  transition: var(--transition);
+}
+.search-box .btn:hover,
+.mobile-search .btn:hover {
+  color: var(--brand-primary) !important;
+}
+
+/* ── Cart icon ── */
+.cart-box.menu-icon-box { flex-shrink: 0; }
+
+.cart-box .icon a {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: var(--radius-md) !important;
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.09) !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: rgba(255,255,255,0.65) !important;
+  transition: var(--transition) !important;
+  position: relative !important;
+  font-size: 16px !important;
+}
+.cart-box .icon a:hover {
+  background: rgba(255,255,255,0.1) !important;
+  border-color: rgba(255,255,255,0.18) !important;
+  color: #fff !important;
+}
+.cart-box .badge {
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  width: 18px !important;
+  height: 18px !important;
+  background: linear-gradient(135deg, var(--brand-primary), #be185d) !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 2px solid var(--navy-800) !important;
+}
+
+/* ── Admin link ── */
+.instructor-box.menu-icon-box { flex-shrink: 0; }
+.instructor-box.menu-icon-box .icon a {
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: var(--radius-md) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  background: transparent !important;
+  color: rgba(255,255,255,0.75) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  display: flex !important;
+  align-items: center !important;
+  transition: var(--transition) !important;
+  white-space: nowrap !important;
+}
+.instructor-box.menu-icon-box .icon a:hover {
+  background: rgba(255,255,255,0.07) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,0.3) !important;
+}
+
+/* ── Thin divider ── */
+.signin-box-move-desktop-helper {
+  display: inline-block;
+  width: 1px;
+  height: 22px;
+  background: rgba(255,255,255,0.09);
+  flex-shrink: 0;
+}
+
+/* ── Auth buttons ── */
+.sign-in-box.btn-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+.sign-in-box .btn {
+  height: 38px !important;
+  border-radius: var(--radius-md) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  font-family: var(--font-main) !important;
+  margin-left: 0 !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  transition: var(--transition) !important;
+  white-space: nowrap !important;
+}
+.sign-in-box .btn-sign-in {
+  background: transparent !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  color: rgba(255,255,255,0.8) !important;
+}
+.sign-in-box .btn-sign-in:hover {
+  background: rgba(255,255,255,0.07) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,0.3) !important;
+}
+.sign-in-box .btn-sign-up {
+  background: var(--brand-gradient) !important;
+  border: none !important;
+  color: #fff !important;
+}
+.sign-in-box .btn-sign-up:hover {
+  opacity: 0.88 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(224,64,160,0.35) !important;
+}
+
+/* ── Mobile menu ── */
+.mobile-main-nav,
+.category,
+.sub-category {
+  background: var(--navy-800) !important;
+}
+.mobile-main-nav a,
+.mobile-header-buttons li a,
+.go-back a {
+  color: rgba(255,255,255,0.75) !important;
+}
+.mobile-main-nav a:hover,
+.mobile-header-buttons li a:hover,
+.go-back a:hover {
+  color: var(--brand-primary) !important;
+}
+
+/* ── Logged-in user nav ── */
+.notification-box .icon a,
+.wishlist-box .icon a,
+.user-box-menu .icon a {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: var(--radius-md) !important;
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.09) !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: rgba(255,255,255,0.65) !important;
+  transition: var(--transition) !important;
+}
+.notification-box .icon a:hover,
+.wishlist-box .icon a:hover,
+.user-box-menu .icon a:hover {
+  background: rgba(255,255,255,0.1) !important;
+  color: #fff !important;
+}

@@ -1,0 +1,424 @@
+/* ============================================================
+   USER DASHBOARD — my_courses.php, user_profile.php,
+   shopping_cart.php, my_wishlist.php, purchase_history.php
+   File: assets/frontend/default/css/dashboard.css
+   ============================================================ */
+
+/* ── Page header strips (replaces green) ── */
+section.page-header-area,
+section.page-header-area[style*="green"],
+section.my-course-area,
+section.page-header-area.my-course-area {
+  background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-600) 100%) !important;
+  padding: 28px 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+  border-radius: 0 !important;
+}
+section.page-header-area .page-title {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  margin-bottom: 14px !important;
+}
+section.page-header-area.my-course-area ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+section.page-header-area.my-course-area ul li a {
+  font-size: 13px !important;
+  color: rgba(255,255,255,0.6) !important;
+  text-decoration: none !important;
+  padding: 5px 14px !important;
+  border-radius: var(--radius-pill) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  transition: var(--transition) !important;
+  display: inline-block !important;
+}
+section.page-header-area.my-course-area ul li a:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,0.1) !important;
+  border-color: rgba(255,255,255,0.3) !important;
+}
+section.page-header-area.my-course-area ul li.active a {
+  background: var(--brand-gradient) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+/* ── Dashboard body ── */
+.my-courses-area,
+.user-dashboard-area,
+.cart-list-area {
+  background: var(--gray-100) !important;
+  padding: 40px 0 60px !important;
+}
+
+/* ── My Courses filter bar ── */
+.my-course-filter-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+  background: #fff !important;
+  border: 1px solid var(--gray-200) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 12px 16px !important;
+  margin-bottom: 24px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.my-course-filter-bar span {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--gray-600) !important;
+}
+.my-course-filter-bar .btn-outline-secondary {
+  border-color: var(--gray-300) !important;
+  color: var(--gray-600) !important;
+  font-size: 13px !important;
+  border-radius: var(--radius-md) !important;
+  padding: 6px 14px !important;
+  transition: var(--transition) !important;
+}
+.my-course-filter-bar .btn-outline-secondary:hover,
+.my-course-filter-bar .btn-outline-secondary.active {
+  background: var(--brand-gradient) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+.my-course-filter-bar .dropdown-menu {
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--gray-200) !important;
+  box-shadow: var(--shadow-md) !important;
+  padding: 6px !important;
+}
+.my-course-filter-bar .dropdown-item {
+  font-size: 13px !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 8px 12px !important;
+  color: var(--gray-700) !important;
+  transition: var(--transition) !important;
+}
+.my-course-filter-bar .dropdown-item:hover {
+  background: rgba(224,64,160,0.06) !important;
+  color: var(--brand-primary) !important;
+}
+.my-course-filter-bar .reset-btn {
+  font-size: 13px !important;
+  color: var(--gray-400) !important;
+  border: 1px solid var(--gray-200) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 6px 14px !important;
+}
+
+/* ── My courses search bar ── */
+.my-course-search-bar .input-group {
+  border-radius: var(--radius-pill) !important;
+  overflow: hidden !important;
+  border: 1.5px solid var(--gray-200) !important;
+  background: #fff !important;
+  transition: var(--transition) !important;
+}
+.my-course-search-bar .input-group:focus-within {
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 0 0 3px rgba(224,64,160,0.12) !important;
+}
+.my-course-search-bar .form-control {
+  background: transparent !important;
+  border: none !important;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill) !important;
+  font-size: 14px !important;
+  color: var(--gray-800) !important;
+  padding: 0 16px !important;
+  height: 42px !important;
+  box-shadow: none !important;
+}
+.my-course-search-bar .btn {
+  background: var(--brand-gradient) !important;
+  border: none !important;
+  color: #fff !important;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0 !important;
+  padding: 0 18px !important;
+  height: 42px !important;
+}
+
+/* ── My course cards ── */
+.my-course-box {
+  background: #fff !important;
+  border: 1px solid var(--gray-200) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  overflow: hidden !important;
+  transition: var(--transition) !important;
+}
+.my-course-box:hover {
+  box-shadow: var(--shadow-lg) !important;
+  border-color: rgba(224,64,160,0.2) !important;
+  transform: translateY(-3px) !important;
+}
+.my-course-box .course-image { aspect-ratio: 16/9; overflow: hidden; }
+.my-course-box .course-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.my-course-box:hover .course-image img { transform: scale(1.04); }
+.my-course-box .course-details { padding: 16px !important; }
+.my-course-box .title {
+  font-size: 14px !important; font-weight: 700 !important;
+  color: var(--gray-900) !important; margin-bottom: 6px !important; line-height: 1.4 !important;
+}
+.my-course-box .instructor-name {
+  font-size: 12px !important; color: var(--gray-500) !important; margin-bottom: 10px !important;
+}
+.my-course-box .progress {
+  height: 6px !important;
+  border-radius: 3px !important;
+  background: var(--gray-200) !important;
+  margin-bottom: 6px !important;
+}
+.my-course-box .progress-bar {
+  background: var(--brand-gradient) !important;
+  border-radius: 3px !important;
+}
+.my-course-box .continue-btn {
+  display: inline-block !important;
+  background: var(--brand-gradient) !important;
+  color: #fff !important; border-radius: var(--radius-md) !important;
+  font-size: 13px !important; font-weight: 600 !important;
+  padding: 8px 18px !important; text-decoration: none !important;
+  transition: var(--transition) !important; border: none !important;
+}
+.my-course-box .continue-btn:hover { opacity: 0.88 !important; transform: translateY(-1px) !important; }
+
+/* ── User dashboard sidebar & profile ── */
+.user-dashboard-box {
+  display: flex !important;
+  gap: 24px !important;
+  align-items: flex-start !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.user-dashboard-sidebar {
+  width: 240px !important;
+  flex-shrink: 0 !important;
+  background: #fff !important;
+  border: 1px solid var(--gray-200) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-card) !important;
+  overflow: hidden !important;
+  position: sticky;
+  top: 20px;
+}
+.user-dashboard-sidebar .user-box {
+  background: var(--brand-gradient) !important;
+  padding: 28px 20px !important;
+  text-align: center;
+}
+.user-dashboard-sidebar .user-box img {
+  width: 72px !important; height: 72px !important;
+  border-radius: 50% !important;
+  border: 3px solid rgba(255,255,255,0.4) !important;
+  object-fit: cover !important;
+  margin-bottom: 10px !important;
+}
+.user-dashboard-sidebar .user-box .name {
+  font-size: 15px !important; font-weight: 700 !important;
+  color: #fff !important; line-height: 1.3 !important;
+}
+.user-dashboard-sidebar .user-dashboard-menu { padding: 12px 0 !important; }
+.user-dashboard-sidebar .user-dashboard-menu ul {
+  list-style: none !important; padding: 0 !important; margin: 0 !important;
+}
+.user-dashboard-sidebar .user-dashboard-menu ul a {
+  display: block !important;
+  padding: 11px 20px !important;
+  font-size: 14px !important; font-weight: 500 !important;
+  color: var(--gray-600) !important;
+  text-decoration: none !important;
+  transition: var(--transition) !important;
+  border-left: 3px solid transparent !important;
+}
+.user-dashboard-sidebar .user-dashboard-menu ul a:hover {
+  background: rgba(224,64,160,0.05) !important;
+  color: var(--brand-primary) !important;
+}
+.user-dashboard-sidebar .user-dashboard-menu ul .active a {
+  border-left-color: var(--brand-primary) !important;
+  color: var(--brand-primary) !important;
+  background: rgba(224,64,160,0.06) !important;
+  font-weight: 700 !important;
+}
+
+/* ── Dashboard content panel ── */
+.user-dashboard-area .user-dashboard-content {
+  flex: 1 !important;
+  background: #fff !important;
+  border: 1px solid var(--gray-200) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-card) !important;
+  padding: 32px 36px !important;
+  position: relative;
+  overflow: hidden;
+}
+.user-dashboard-area .user-dashboard-content::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  height: 4px !important;
+  background: var(--brand-gradient) !important;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0 !important;
+}
+.user-dashboard-area .content-title-box {
+  margin-bottom: 28px !important;
+  border-bottom: 1px solid var(--gray-100) !important;
+  padding-bottom: 18px !important;
+}
+.user-dashboard-area .content-title-box .title {
+  font-size: 20px !important; font-weight: 800 !important; color: var(--gray-900) !important;
+  margin-bottom: 4px !important;
+}
+.user-dashboard-area .content-title-box .subtitle {
+  font-size: 13px !important; color: var(--gray-500) !important;
+}
+.user-dashboard-area .content-box .form-group { margin-bottom: 18px !important; }
+.user-dashboard-area .content-box .form-group label {
+  font-size: 13px !important; font-weight: 600 !important;
+  color: var(--gray-700) !important; margin-bottom: 6px !important; display: block;
+}
+.user-dashboard-area .content-box .form-control {
+  background: var(--gray-50) !important;
+  border: 1.5px solid var(--gray-200) !important;
+  border-radius: var(--radius-md) !important;
+  height: 44px !important;
+  font-size: 14px !important; color: var(--gray-800) !important;
+  font-family: var(--font-main) !important;
+  transition: var(--transition) !important;
+  box-shadow: none !important;
+}
+.user-dashboard-area .content-box .form-control:focus {
+  background: #fff !important;
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 0 0 3px rgba(224,64,160,0.12) !important;
+}
+.user-dashboard-area .content-box textarea.form-control {
+  height: auto !important;
+  min-height: 100px !important;
+  padding: 12px 14px !important;
+}
+.user-dashboard-area .content-update-box { margin-top: 24px !important; }
+.user-dashboard-area .content-update-box .btn {
+  background: var(--brand-gradient) !important;
+  border: none !important; color: #fff !important;
+  border-radius: var(--radius-md) !important;
+  font-size: 14px !important; font-weight: 700 !important;
+  padding: 10px 28px !important; transition: var(--transition) !important;
+  font-family: var(--font-main) !important;
+}
+.user-dashboard-area .content-update-box .btn:hover {
+  opacity: 0.9 !important; transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(224,64,160,0.3) !important;
+}
+
+/* ── Shopping cart ── */
+.cart-list-area .in-cart-box {
+  background: #fff !important;
+  border: 1px solid var(--gray-200) !important;
+  border-radius: var(--radius-xl) !important;
+  padding: 24px !important;
+  box-shadow: var(--shadow-card) !important;
+}
+.cart-list-area .in-cart-box .title {
+  font-size: 16px !important; font-weight: 800 !important;
+  color: var(--gray-900) !important; margin-bottom: 20px !important;
+  padding-bottom: 14px !important; border-bottom: 1px solid var(--gray-100) !important;
+}
+.cart-list-area .cart-course-list { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+.cart-list-area .cart-course-list li {
+  padding: 16px 0 !important;
+  border-bottom: 1px solid var(--gray-100) !important;
+}
+.cart-list-area .cart-course-list li:last-child { border-bottom: none !important; }
+.cart-list-area .cart-course-wrapper {
+  display: flex !important; align-items: center !important; gap: 16px !important;
+}
+.cart-list-area .cart-course-wrapper .image img {
+  width: 90px !important; height: 60px !important;
+  object-fit: cover !important; border-radius: var(--radius-md) !important;
+}
+.cart-list-area .cart-course-wrapper .details .name {
+  font-size: 14px !important; font-weight: 700 !important; color: var(--gray-900) !important;
+}
+.cart-list-area .cart-course-wrapper .details .instructor {
+  font-size: 12px !important; color: var(--gray-500) !important; margin-top: 3px !important;
+}
+.cart-list-area .cart-course-wrapper .move-remove div {
+  font-size: 12px !important; color: var(--accent-danger) !important;
+  cursor: pointer !important; font-weight: 500 !important;
+  padding: 4px 10px !important;
+  border: 1px solid var(--accent-danger) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: var(--transition) !important;
+}
+.cart-list-area .cart-course-wrapper .move-remove div:hover {
+  background: var(--accent-danger) !important; color: #fff !important;
+}
+.cart-list-area .cart-course-wrapper .price {
+  margin-left: auto !important;
+  font-size: 15px !important; font-weight: 800 !important; color: var(--brand-secondary) !important;
+}
+
+/* ── Cart summary box ── */
+.cart-summary-box {
+  background: #fff !important;
+  border: 1px solid var(--gray-200) !important;
+  border-radius: var(--radius-xl) !important;
+  padding: 24px !important;
+  box-shadow: var(--shadow-card) !important;
+  position: sticky; top: 20px;
+}
+.cart-summary-box .total-price {
+  font-size: 28px !important; font-weight: 800 !important; color: var(--gray-900) !important; margin-bottom: 16px !important;
+}
+.cart-summary-box .checkout-btn {
+  display: block !important; width: 100% !important;
+  background: var(--brand-gradient) !important; color: #fff !important;
+  border: none !important; border-radius: var(--radius-md) !important;
+  font-size: 15px !important; font-weight: 700 !important;
+  padding: 13px 0 !important; text-align: center !important;
+  cursor: pointer !important; transition: var(--transition) !important;
+  font-family: var(--font-main) !important;
+}
+.cart-summary-box .checkout-btn:hover {
+  opacity: 0.9 !important; transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(224,64,160,0.35) !important;
+}
+
+/* ── Modal ── */
+.payment-in-modal {
+  border-radius: var(--radius-xl) !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+.payment-in-modal .modal-header {
+  background: var(--navy-800) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+  padding: 18px 24px !important;
+}
+.payment-in-modal .modal-header .modal-title {
+  color: #fff !important; font-weight: 700 !important;
+}
+.payment-in-modal .modal-header .close { color: rgba(255,255,255,0.7) !important; }
+.payment-in-modal .modal-body { padding: 24px !important; }
+.payment-in-modal .btn.paypal {
+  width: 100% !important; height: 48px !important;
+  background: #009cde !important; color: #fff !important;
+  border-radius: var(--radius-md) !important; border: none !important;
+  font-weight: 700 !important; font-size: 14px !important;
+}
+.payment-in-modal .btn.stripe {
+  width: 100% !important; height: 48px !important;
+  background: #6772e5 !important; color: #fff !important;
+  border-radius: var(--radius-md) !important; border: none !important;
+  font-weight: 700 !important; font-size: 14px !important;
+}

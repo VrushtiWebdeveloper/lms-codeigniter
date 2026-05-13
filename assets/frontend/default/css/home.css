@@ -1,0 +1,260 @@
+/* ============================================================
+   HOME PAGE — home.php
+   File: assets/frontend/default/css/home.css
+   ============================================================ */
+
+/* ── Hero Banner ── */
+.home-banner-area {
+  background-image: url('../../../../uploads/system/home-banner.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  border-radius: 0 !important;
+  height: auto !important;
+  min-height: 520px !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  overflow: hidden;
+}
+.home-banner-area::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    rgba(11,24,48,0.82) 0%,
+    rgba(124,58,237,0.45) 60%,
+    rgba(224,64,160,0.35) 100%);
+  z-index: 0;
+}
+.home-banner-area .container-lg {
+  position: relative;
+  z-index: 1;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.home-banner-wrap {
+  max-width: 640px;
+}
+.home-banner-wrap h2 {
+  font-size: clamp(28px, 4vw, 48px) !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  line-height: 1.2 !important;
+  margin-bottom: 16px !important;
+  letter-spacing: -0.5px;
+}
+.home-banner-wrap p {
+  font-size: 17px !important;
+  color: rgba(255,255,255,0.8) !important;
+  margin-bottom: 28px !important;
+  line-height: 1.6 !important;
+}
+
+/* Search bar inside banner */
+.home-banner-wrap .input-group {
+  background: rgba(255,255,255,0.12) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  border-radius: var(--radius-pill) !important;
+  overflow: hidden !important;
+  height: 52px !important;
+  transition: var(--transition);
+}
+.home-banner-wrap .input-group:focus-within {
+  background: rgba(255,255,255,0.18) !important;
+  border-color: rgba(224,64,160,0.6) !important;
+  box-shadow: 0 0 0 4px rgba(224,64,160,0.15) !important;
+}
+.home-banner-wrap .form-control {
+  background: transparent !important;
+  border: none !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-family: var(--font-main) !important;
+  padding: 0 20px !important;
+  height: 52px !important;
+  box-shadow: none !important;
+}
+.home-banner-wrap .form-control::placeholder {
+  color: rgba(255,255,255,0.5) !important;
+}
+.home-banner-wrap .btn {
+  background: var(--brand-gradient) !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0 24px !important;
+  height: 52px !important;
+  font-weight: 600 !important;
+  font-family: var(--font-main) !important;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0 !important;
+  transition: var(--transition) !important;
+}
+.home-banner-wrap .btn:hover {
+  opacity: 0.88 !important;
+}
+
+/* ── Stats bar ── */
+.home-fact-area {
+  background: var(--navy-800) !important;
+  padding: 32px 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.home-fact-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: var(--transition);
+}
+.home-fact-box:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(224,64,160,0.25);
+  transform: translateY(-2px);
+}
+.home-fact-box i {
+  font-size: 28px !important;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  float: none !important;
+  flex-shrink: 0;
+}
+.home-fact-box .text-box { flex: 1; }
+.home-fact-box .text-box h4 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  margin-bottom: 4px !important;
+}
+.home-fact-box .text-box p {
+  font-size: 13px !important;
+  color: rgba(255,255,255,0.5) !important;
+  margin: 0 !important;
+}
+
+/* ── Course carousel sections ── */
+.course-carousel-area {
+  background: var(--gray-50) !important;
+  padding: 52px 0 !important;
+  border-radius: 0 !important;
+}
+.course-carousel-area:nth-child(even) {
+  background: #fff !important;
+}
+
+.course-carousel-title {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: var(--gray-900) !important;
+  margin-bottom: 28px !important;
+  letter-spacing: -0.3px !important;
+  position: relative;
+  padding-bottom: 12px;
+}
+.course-carousel-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  height: 4px;
+  background: var(--brand-gradient);
+  border-radius: 2px;
+}
+
+/* ── Course card ── */
+.course-box-wrap {
+  border-radius: var(--radius-lg) !important;
+  margin: 0 8px !important;
+  overflow: visible !important;
+}
+.course-box-wrap > a {
+  text-decoration: none !important;
+}
+.course-box {
+  background: #fff !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--gray-200) !important;
+  overflow: hidden !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+.course-box:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-color: rgba(224,64,160,0.2) !important;
+}
+
+.course-box .course-image {
+  border-radius: 0 !important;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+.course-box .course-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 0.35s ease !important;
+}
+.course-box:hover .course-image img {
+  transform: scale(1.04) !important;
+}
+
+.course-box .course-details {
+  padding: 16px !important;
+  border-radius: 0 !important;
+}
+.course-box .course-details .title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--gray-900) !important;
+  line-height: 1.4 !important;
+  margin-bottom: 6px !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.course-box .course-details .instructors {
+  font-size: 12px !important;
+  color: var(--gray-500) !important;
+  margin-bottom: 8px !important;
+}
+.course-box .course-details .rating {
+  margin-bottom: 8px !important;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.course-box .course-details .rating .fas.fa-star {
+  font-size: 12px !important;
+  color: var(--gray-300) !important;
+}
+.course-box .course-details .rating .fas.fa-star.filled {
+  color: var(--accent-gold) !important;
+}
+.course-box .course-details .average-rating {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--gray-700) !important;
+  margin-left: 4px !important;
+}
+.course-box .course-details .price {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: var(--brand-secondary) !important;
+  margin: 0 !important;
+}
+.course-box .course-details .price small {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--gray-400) !important;
+  text-decoration: line-through !important;
+  margin-right: 6px !important;
+}

@@ -1,0 +1,36 @@
+/* ============================================================
+   ADMIN FOOTER — application/views/backend/footer.php
+   assets/backend/css/admin-footer.css
+   ============================================================ */
+
+footer.main {
+  background: var(--ab-navy-800) !important;
+  color: rgba(255,255,255,0.45) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 14px 24px !important;
+  border-top: 1px solid rgba(255,255,255,0.07) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+footer.main strong {
+  color: rgba(255,255,255,0.7) !important;
+  font-weight: 600 !important;
+  margin-right: 4px !important;
+}
+footer.main a {
+  color: var(--ab-primary) !important;
+  text-decoration: none !important;
+  transition: var(--ab-transition) !important;
+  margin-left: 4px !important;
+}
+footer.main a:hover {
+  color: #fff !important;
+}
+footer.main::before,
+footer.main::after {
+  display: none !important;
+  content: none !important;
+}

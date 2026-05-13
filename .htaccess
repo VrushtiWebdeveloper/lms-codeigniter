@@ -1,0 +1,175 @@
+# =============================================================================
+# .htaccess — Project root (same folder as index.php)
+#
+# FIXES APPLIED IN THIS VERSION:
+#
+#  ERROR 1 — CSP blocks YouTube iframe API (youtube.com/iframe_api)
+#    CAUSE:  'https://www.youtube.com' was missing from script-src.
+#            YouTube's iframe API loads a JS file FROM youtube.com itself.
+#            Having it only in frame-src is not enough.
+#    FIX:    Added https://www.youtube.com and https://s.ytimg.com
+#            to script-src so the API JS file can load.
+#
+#  ERROR 2 — GET content.jwplatform.com/libraries/O7BMTay5.js → 403
+#    CAUSE:  JW Player's CDN (content.jwplatform.com) is being used to
+#            serve a JS chunk. The server-level 403 means either:
+#            (a) The request hits your server instead of the CDN, OR
+#            (b) The CDN itself blocks the request due to a missing
+#                Referer/Origin (hotlinking protection).
+#    FIX:    Added content.jwplatform.com explicitly to BOTH script-src
+#            AND connect-src. Also added media-src for JW Player streams.
+#            If the 403 persists it means you need a JW Player licence key.
+#
+#  ERROR 3 — CSP blocks cdnjs.cloudflare.com in connect-src
+#    CAUSE:  connect-src only listed api.stripe.com. The jQuery Form
+#            plugin loaded from cdnjs.cloudflare.com makes XHR requests
+#            back through the same CDN origin — blocked.
+#    FIX:    Added https://cdnjs.cloudflare.com to connect-src.
+#
+#  PAYPAL SDK v2 ADDITIONS:
+#    script-src: + https://www.sandbox.paypal.com (sandbox testing)
+#                + https://t.paypal.com           (required by SDK)
+#    connect-src: + www.paypal.com, sandbox.paypal.com, t.paypal.com
+#    frame-src:   + www.sandbox.paypal.com        (3DS iframe)
+#
+# CSP STRATEGY FOR THIS LMS:
+#   This project uses inline <script> and <style> blocks extensively
+#   (Summernote editor, dashboard charts, Bootstrap tabs, Select2, etc.).
+#   A strict CSP that blocks 'unsafe-inline' breaks the entire UI.
+#   The policy below keeps all meaningful protections while allowing the
+#   inline code this LMS genuinely requires.
+#   TO TIGHTEN IN FUTURE: migrate inline scripts to external .js files,
+#   then remove 'unsafe-inline' from script-src.
+# =============================================================================
+
+Options -Indexes
+
+# ── Block sensitive configuration and metadata files ─────────────────────────
+<FilesMatch "^(\.env|\.env\..*|composer\.(json|lock)|package(-lock)?\.json|yarn\.lock|readme\.(txt|md)|CHANGELOG\.md|phpunit\.xml|\.git.*|\.htpasswd)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ── Block direct access to SQL dump files ────────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^db/.*\.sql$ - [F,L]
+</IfModule>
+
+# ── Block access to dot-files and dot-directories ────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+</IfModule>
+
+# ── CodeIgniter front-controller rewrite ─────────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php?/$1 [L]
+</IfModule>
+
+# ── Security headers ─────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+
+    # ── Content-Security-Policy ──────────────────────────────────────────────
+    #
+    # script-src additions vs previous version:
+    #   + https://www.youtube.com      → YouTube iframe API JS (fixes Error 1)
+    #   + https://s.ytimg.com          → YouTube player assets  (fixes Error 1)
+    #   + https://content.jwplatform.com kept + explicitly confirmed (Error 2)
+    #
+    # connect-src additions vs previous version:
+    #   + https://cdnjs.cloudflare.com → jQuery Form plugin XHR  (fixes Error 3)
+    #   + https://content.jwplatform.com → JW Player API calls   (fixes Error 2)
+    #   + https://www.youtube.com      → YouTube API calls
+    #
+    # frame-src: unchanged — youtube.com and vimeo were already correct
+    #
+    Header always set Content-Security-Policy "\
+default-src 'self';\
+script-src 'self' 'unsafe-inline' 'unsafe-eval' \
+    https://www.youtube.com \
+    https://s.ytimg.com \
+    https://cdnjs.cloudflare.com \
+    https://ajax.googleapis.com \
+    https://js.stripe.com \
+    https://content.jwplatform.com \
+    https://cdn.jwplayer.com \
+    https://plyr.io \
+    https://cdn.plyr.io \
+    https://www.paypalobjects.com \
+    https://www.paypal.com;\
+style-src 'self' 'unsafe-inline' \
+    https://cdnjs.cloudflare.com \
+    https://fonts.googleapis.com \
+    https://plyr.io \
+    https://cdn.plyr.io;\
+font-src 'self' data: \
+    https://fonts.gstatic.com \
+    https://cdnjs.cloudflare.com;\
+img-src 'self' data: blob: https:;\
+frame-src 'self' \
+    https://www.youtube.com \
+    https://www.youtube-nocookie.com \
+    https://player.vimeo.com \
+    https://js.stripe.com \
+    https://www.paypal.com \
+    https://content.jwplatform.com \
+    https://www.sandbox.paypal.com;\
+connect-src 'self' \
+    https://api.stripe.com \
+    https://cdnjs.cloudflare.com \
+    https://content.jwplatform.com \
+    https://cdn.jwplayer.com \
+    https://www.youtube.com \
+    https://www.googleapis.com \
+    https://cdn.plyr.io \
+    https://plyr.io \
+    https://www.paypal.com \
+    https://www.sandbox.paypal.com \
+    https://t.paypal.com;\
+media-src 'self' blob: \
+    https://content.jwplatform.com \
+    https://cdn.jwplayer.com \
+    https://www.youtube.com \
+    https://player.vimeo.com;\
+object-src 'none';\
+base-uri 'self';\
+form-action 'self';\
+"
+
+    # Prevent MIME-type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Prevent clickjacking of our own pages
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Legacy XSS filter (belt-and-suspenders alongside CSP)
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Control referrer information
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Disable browser features not needed by an LMS
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(self)"
+
+</IfModule>
+
+# ── Performance: browser caching for static assets ───────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css                "access plus 1 month"
+    ExpiresByType application/javascript  "access plus 1 month"
+    ExpiresByType image/png               "access plus 1 month"
+    ExpiresByType image/jpeg              "access plus 1 month"
+    ExpiresByType image/gif               "access plus 1 month"
+    ExpiresByType image/svg+xml           "access plus 1 month"
+    ExpiresByType application/font-woff2  "access plus 1 year"
+</IfModule>

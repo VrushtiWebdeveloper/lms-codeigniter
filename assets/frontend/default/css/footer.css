@@ -1,0 +1,84 @@
+/* ============================================================
+   FOOTER — footer.php
+   File: assets/frontend/default/css/footer.css
+   ============================================================ */
+
+.footer-area,
+footer.footer-area,
+.footer-area[style*="border-radius"] {
+  background: var(--navy-800) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 28px 0 !important;
+  border: none !important;
+  border-top: 1px solid rgba(255,255,255,0.07) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Kill any pseudo-element borders coming from main.css */
+.footer-area::before,
+.footer-area::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Remove the gray/white gap above footer (body or section background bleeding through) */
+body > section:last-of-type,
+.wrapper > section:last-of-type,
+section + footer,
+div + footer {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Ensure the section directly above footer has no bottom padding leaking white */
+section:not(.footer-area) {
+  margin-bottom: 0 !important;
+}
+
+.footer-area .copyright-text {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.footer-area .copyright-text img {
+  height: 28px !important;
+  filter: brightness(0) invert(1) !important;
+  opacity: 0.8 !important;
+}
+.footer-area .copyright-text a {
+  font-size: 13px !important;
+  color: rgba(255,255,255,0.45) !important;
+  text-decoration: none !important;
+  transition: var(--transition) !important;
+}
+.footer-area .copyright-text a:hover { color: rgba(255,255,255,0.85) !important; }
+
+.footer-menu { margin: 0 !important; padding: 0 !important; }
+.footer-menu .nav-item:not(:last-child) { margin-right: 0 !important; }
+.footer-menu .nav-link {
+  font-size: 13px !important;
+  color: rgba(255,255,255,0.45) !important;
+  padding: 4px 12px !important;
+  border-radius: var(--radius-pill) !important;
+  transition: var(--transition) !important;
+}
+.footer-menu .nav-link:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,0.08) !important;
+}
+
+/* make footer row vertically centered */
+.footer-area .row {
+  align-items: center !important;
+}
+
+@media (max-width: 767px) {
+  .footer-area .row { text-align: center !important; }
+  .footer-area .copyright-text { justify-content: center !important; margin-bottom: 12px !important; }
+  .footer-menu { justify-content: center !important; }
+}
